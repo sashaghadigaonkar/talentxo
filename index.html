@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TalentXO Leads: Talent Partner prototype</title>
+<meta name="claude:search" content="Clickable prototype of a Leads module for recruiters on a hiring marketplace. A Talent Partner sees allotted candidate leads with countdown timers, logs contact attempts, snoozes or closes leads, and submits applications with consent. Demo buttons simulate edge cases such as expired leads and closed jobs. Looks like a simple recruiter CRM.">
+<style>
+:root{--bg:#f6f5f1;--sf:#fff;--tx:#1d2330;--mu:#677084;--bd:#e1e3ea;--ac:#2a4bd7;--acb:#e8ecff;--ok:#1b7a4b;--okb:#e0f3e8;--wa:#8f5700;--wab:#fcefd3;--er:#b3261e;--erb:#fbe6e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--sf:#1d212c;--tx:#e8eaf0;--mu:#9aa2b5;--bd:#303647;--ac:#8fa6ff;--acb:#252d52;--ok:#6fd49f;--okb:#183b2a;--wa:#f2bf64;--wab:#3d2f12;--er:#ff8f86;--erb:#451f1c}}
+:root[data-theme="dark"]{--bg:#14171f;--sf:#1d212c;--tx:#e8eaf0;--mu:#9aa2b5;--bd:#303647;--ac:#8fa6ff;--acb:#252d52;--ok:#6fd49f;--okb:#183b2a;--wa:#f2bf64;--wab:#3d2f12;--er:#ff8f86;--erb:#451f1c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+h1{font-size:18px;margin:0;font-weight:600}
+h2{font-size:15px;margin:20px 0 8px;font-weight:600}
+.mu{color:var(--mu);font-size:13px}
+.cap{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--acb);color:var(--ac);font-weight:500}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--bd);margin-bottom:12px}
+nav button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--mu);font:inherit;cursor:pointer}
+nav button.on{color:var(--tx);border-color:var(--ac);font-weight:600}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;gap:12px;cursor:pointer}
+.row:hover{border-color:var(--ac)}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;flex-shrink:0}
+.chip{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--mu);border:1px solid var(--bd)}
+.chip.urg{background:var(--wab);color:var(--wa);border-color:transparent;font-weight:600}
+.st{font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px}
+.s-Allotted{background:var(--acb);color:var(--ac)}.s-Contacted{background:var(--wab);color:var(--wa)}.s-Interested,.s-Submitted{background:var(--okb);color:var(--ok)}.s-Snoozed,.s-Released,.s-Closed{background:var(--bg);color:var(--mu);border:1px solid var(--bd)}
+.bn{background:var(--wab);color:var(--wa);padding:10px 12px;border-radius:8px;margin-bottom:12px;font-size:14px}
+.msg{background:var(--okb);color:var(--ok);padding:10px 12px;border-radius:8px;margin-bottom:12px;font-size:14px}
+.er{background:var(--erb);color:var(--er);padding:10px 12px;border-radius:8px;margin:8px 0;font-size:14px}
+button.b{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);cursor:pointer}
+button.b:hover{border-color:var(--ac)}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff}
+:root:not([data-theme="light"]) button.p{color:#10131c}
+button:disabled{opacity:.45;cursor:not-allowed}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:14px}
+.kv span:nth-child(odd){color:var(--mu)}
+.lk{background:none;border:0;color:var(--ac);cursor:pointer;font:inherit;font-size:13px;padding:0}
+label.o{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:14px}
+.ck{display:flex;gap:8px;font-size:14px;padding:3px 0}
+.demo{border:1px dashed var(--bd);border-radius:10px;padding:14px;margin-top:20px}
+.demo .acts{margin-top:8px}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-bottom:8px}
+.tile{cursor:pointer;margin:0;text-align:center}.tile.sel{border-color:var(--ac);background:var(--acb)}.big{font-size:24px;font-weight:600}
+.sc2{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-weight:500}
+select{font:inherit;font-size:14px;padding:7px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);color:var(--tx)}
+</style></head><body><div class="w" id="app"></div>
+<script>
+const JOBS=()=>[{id:'J1',co:'Brightpath Fintech',t:'Senior Account Executive',loc:'Bengaluru',open:true,on:true},{id:'J2',co:'Nimbus Cloud',t:'Customer Success Manager',loc:'Remote',open:true,on:true},{id:'J3',co:'Kestrel Retail',t:'Business Development Lead',loc:'Mumbai',open:true,on:false}];
+const LEADS0=()=>[
+{id:'L1',n:'Priya Nair',r:'Account Executive, Razorpay',x:'6 yrs',loc:'Bengaluru',sk:'Enterprise sales, SaaS, negotiation',np:'30 days',j:'J1',sc:92,why:'Same domain, 6 yrs, same city',st:'Allotted',h:40,a:[],ph:'+91 98450 12345',em:'priya.nair@example.com'},
+{id:'L5',n:'Divya Shah',r:'Customer Success Lead, Freshworks',x:'5 yrs',loc:'Chennai (open to remote)',sk:'Renewals, onboarding, churn analysis',np:'60 days',j:'J2',sc:88,why:'Strong renewals background, remote OK',st:'Allotted',h:10,a:[],ph:'+91 99620 45678',em:'divya.shah@example.com'},
+{id:'L2',n:'Arjun Mehta',r:'Sales Manager, Zoho',x:'8 yrs',loc:'Bengaluru',sk:'Key accounts, team handling, forecasting',np:'45 days',j:'J1',sc:85,why:'Senior fit, similar deal sizes',st:'Contacted',h:96,a:['16 Dec · Call · No answer'],ph:'+91 98860 23456',em:'arjun.mehta@example.com'},
+{id:'L3',n:'Sneha Kulkarni',r:'Customer Success Manager, Chargebee',x:'4 yrs',loc:'Pune (open to remote)',sk:'Onboarding, QBRs, upsell',np:'30 days',j:'J2',sc:90,why:'Same role, SaaS experience',st:'Interested',h:72,a:['17 Dec · Call · Interested, open to move'],ph:'+91 97650 34567',em:'sneha.k@example.com'},
+{id:'L4',n:'Rahul Verma',r:'CS Manager, Postman',x:'7 yrs',loc:'Remote',sk:'Enterprise CS, escalations',np:'90 days',j:'J2',sc:81,why:'Good fit, longer notice',st:'Snoozed',h:null,until:'28 Dec',su:true,a:['15 Dec · Call · Asked to talk after the holidays'],ph:'+91 98100 56789',em:'rahul.v@example.com'},
+{id:'L6',n:'Karan Iyer',r:'BD Manager, Cred',x:'6 yrs',loc:'Bengaluru',sk:'Fintech sales, partnerships',np:'30 days',j:'J1',sc:87,why:'Fintech domain match',st:'Submitted',h:null,a:['12 Dec · Call · Interested','14 Dec · Submitted with consent'],ph:'+91 98450 67890',em:'karan.iyer@example.com'}];
+const ME='Asha Menon',PT=['Asha Menon','Vikram Rao','Neha Gupta'];
+const EXTRA=()=>[
+{id:'L7',n:'Meera Das',j:'J1',sc:86,st:'Matched',tp:null,h:null,a:[],last:'Matched 15 Dec, no partner free'},
+{id:'L8',n:'Rohit Sen',j:'J2',sc:84,st:'Contacted',tp:'Vikram Rao',h:30,a:['17 Dec · Call · Attempted']},
+{id:'L9',n:'Ananya Rao',j:'J1',sc:89,st:'Interested',tp:'Neha Gupta',h:20,a:['17 Dec · Call · Interested']},
+{id:'L10',n:'Imran Qureshi',j:'J2',sc:91,st:'Hired',tp:'Neha Gupta',h:null,a:['10 Dec · Submitted','17 Dec · Hired']},
+{id:'L11',n:'Tara Joshi',j:'J1',sc:83,st:'Released',tp:'Vikram Rao',rel:2,reason:'No progress within 5 days',h:null,a:['11 Dec · Call · Attempted']},
+{id:'L12',n:'Nikhil Bose',j:'J3',sc:80,st:'Submitted',tp:'Vikram Rao',h:null,a:['16 Dec · Submitted with consent']}];
+const LEADS=()=>[...LEADS0().map(l=>({...l,tp:ME,rel:0})),...EXTRA()];
+const mine=()=>S.leads.filter(l=>l.tp==ME);
+let S={tab:'leads',view:'tp',sel:null,panel:null,msg:'',err:'',jobs:JOBS(),leads:LEADS()};
+const OPEN=['Allotted','Contacted','Interested'],ACTIVE=['Allotted','Contacted','Interested','Snoozed','Submitted'];
+const g=id=>S.leads.find(l=>l.id==id),jb=id=>S.jobs.find(j=>j.id==id);
+const seen=l=>OPEN.includes(l.st)||l.st=='Submitted';
+const urg=l=>l.h!=null&&l.h<=12&&OPEN.includes(l.st);
+function tm(l){if(l.st=='Allotted')return`Contact within ${l.h}h`;if(l.st=='Contacted'||l.st=='Interested')return l.h>=24?`Outcome due in ${Math.ceil(l.h/24)}d`:`Outcome due in ${l.h}h`;if(l.st=='Snoozed')return`Back on ${l.until}`;if(l.st=='Submitted')return'In hiring process';return l.reason||''}
+function say(m,e){S.msg=m||'';S.err=e||'';R()}
+function end(l,st,why,m){l.st=st;l.reason=why;l.h=null;S.panel=null;say(m||`Lead closed: ${why}.`)}
+function go(t){S.tab=t;S.sel=null;S.panel=null;S.msg='';S.err='';R()}
+function openL(id){S.sel=id;S.panel=null;S.msg='';S.err='';R()}
+function pan(p){S.panel=p;S.err='';R()}
+function attempt(id){const l=g(id);l.a.push('18 Dec · Call · Attempted');l.st='Contacted';l.h=120;say('Attempt logged. You now have 5 days to reach an outcome.')}
+function noReply(id){const l=g(id);l.a.push('18 Dec · Call · No reply');const n=l.a.length;if(n>=3)end(l,'Closed','No response after 3 attempts');else say(`No reply logged (attempt ${n} of 3). Follow up soon.`)}
+function interested(id){const l=g(id);l.a.push('18 Dec · Call · Interested');l.st='Interested';say('Marked interested. Submit when the candidate consents.')}
+function closeWith(id){const r=document.querySelector('input[name=cr]:checked');if(!r){S.err='Pick a reason to close this lead.';return R()}const l=g(id);if(r.value=='Wrong details')end(l,'Closed','Wrong details','Flagged for ops to fix. This does not count against you.');else end(l,'Closed',r.value)}
+function snooze(id){const d=document.querySelector('input[name=sz]:checked');if(!d){S.err='Pick a follow-up date.';return R()}const l=g(id);l.st='Snoozed';l.until=d.value;l.su=true;l.h=null;S.panel=null;say(`Snoozed until ${d.value}. The lock is lifted, and the lead comes back to you on that date.`)}
+function submitApp(id){const l=g(id);if(!document.getElementById('cs').checked){S.err='Record the candidate’s consent first.';return R()}if(!jb(l.j).open){end(l,'Closed','Job closed','This job is no longer open, so the lead was closed.');return}l.a.push('18 Dec · Submitted with consent');l.st='Submitted';l.h=null;S.panel=null;say('Submitted. The lead is now an application, and the candidate is hidden from other partners.')}
+function optJob(id){const j=jb(id);j.on=!j.on;let n=0;if(!j.on)S.leads.forEach(l=>{if(l.j==id&&l.tp==ME&&OPEN.includes(l.st)){l.st='Released';l.reason='You opted out of this job';l.h=null;n++}});say(j.on?`You’re now working on ${j.t}.`:`Opted out. ${n} open lead${n==1?'':'s'} released to other partners.`)}
+function skip(){let n=0;S.leads.forEach(l=>{if(l.h!=null){l.h-=24;if(l.h<=0&&OPEN.includes(l.st)){l.reason=l.st=='Allotted'?'No contact within 48 hours':'No progress within 5 days';l.st='Released';l.h=null;n++}}});S.sel=null;say(`24 hours passed. ${n} lead${n==1?' was':'s were'} released to the next partner. Others show updated countdowns.`)}
+function closeJob(){jb('J1').open=false;let n=0;S.leads.forEach(l=>{if(l.j=='J1'&&OPEN.includes(l.st)){l.st='Closed';l.reason='Job closed';l.h=null;n++}});S.sel=null;say(`Brightpath closed the job. ${n} unsubmitted lead${n==1?'':'s'} closed automatically. Submitted applications continue.`)}
+function elsewhere(){const l=g('L2');if(OPEN.includes(l.st)){l.st='Closed';l.reason='Candidate applied elsewhere';l.h=null}S.sel=null;say('Arjun Mehta applied through another channel. All his open leads closed automatically.')}
+function reset(){const v=S.view;S={tab:'leads',view:v,sel:null,panel:null,msg:'',err:'',jobs:JOBS(),leads:LEADS()};R()}
+function list(){const u=mine().filter(urg).length;let h='';
+if(u)h+=`<div class="bn"><b>${u} lead${u>1?'s need':' needs'} action today.</b> They will be released if the timer runs out.</div>`;
+for(const s of ACTIVE){const ls=mine().filter(l=>l.st==s);if(!ls.length)continue;h+=`<h2>${s} (${ls.length})</h2>`+ls.map(row).join('')}
+const e=mine().filter(l=>l.st=='Released'||l.st=='Closed');if(e.length)h+=`<h2>Ended (${e.length})</h2>`+e.map(row).join('');return h}
+function row(l){const j=jb(l.j);return`<div class="card row" onclick="openL('${l.id}')"><div><b>${l.n}</b><div class="mu">${l.r}</div><div class="mu">For ${j.t}, ${j.co}</div></div><div class="rt"><span class="st s-${l.st}">${l.st}</span><span class="mu">${l.sc}% match</span><span class="chip ${urg(l)?'urg':''}">${tm(l)}</span></div></div>`}
+function det(){const l=g(S.sel),j=jb(l.j),v=seen(l);
+let h=`<button class="lk" onclick="go('leads')">← Back to my leads</button><div class="card" style="margin-top:8px"><div class="tg"><b style="font-size:17px">${l.n}</b><span class="st s-${l.st}">${l.st}</span></div><div class="mu">${l.r}</div>
+<div class="kv" style="margin-top:12px"><span>Experience</span><span>${l.x}</span><span>Location</span><span>${l.loc}</span><span>Skills</span><span>${l.sk}</span><span>Notice period</span><span>${l.np}</span><span>Phone</span><span>${v?l.ph:'Hidden'}</span><span>Email</span><span>${v?l.em:'Hidden'}</span></div>
+${v?'':'<div class="mu" style="margin-top:8px">Contact details show only while the lead is yours to work.</div>'}</div>
+<div class="card"><b>${j.t}</b> at ${j.co}, ${j.loc}${j.open?'':' <span class="st s-Closed">Job closed</span>'}<div class="mu" style="margin-top:4px">${l.sc}% match. ${l.why}.</div></div>`;
+if(l.a.length)h+=`<div class="card"><b>History</b>${l.a.map(a=>`<div class="mu">${a}</div>`).join('')}</div>`;
+if(l.st=='Released'||l.st=='Closed')h+=`<div class="card">${l.st}: ${l.reason}. ${l.st=='Released'?'The next partner gets this lead and sees the earlier attempts. It will not come back to you.':''}</div>`;
+if(l.st=='Snoozed')h+=`<div class="card">Snoozed until ${l.until}. Other partners can work this candidate for other jobs until then. The lead returns to you on that date.</div>`;
+if(l.st=='Submitted')h+=`<div class="card">Submitted. The candidate is now in the hiring process and hidden from other partners.</div>`;
+if(S.err)h+=`<div class="er">${S.err}</div>`;
+const p=S.panel;
+if(p=='close')h+=`<div class="card"><b>Close this lead</b>${['Not interested','Not suitable for this role','Wrong details'].map(r=>`<label class="o"><input type="radio" name="cr" value="${r}"> ${r}</label>`).join('')}<div class="acts"><button class="b p" onclick="closeWith('${l.id}')">Close lead</button><button class="b" onclick="pan(null)">Cancel</button></div></div>`;
+else if(p=='snooze')h+=`<div class="card"><b>Candidate wants to talk later</b><div class="mu">One snooze per lead, up to 14 days.</div>${['22 Dec','25 Dec','1 Jan'].map(r=>`<label class="o"><input type="radio" name="sz" value="${r}"> Follow up on ${r}</label>`).join('')}<div class="acts"><button class="b p" onclick="snooze('${l.id}')">Snooze lead</button><button class="b" onclick="pan(null)">Cancel</button></div></div>`;
+else if(p=='submit')h+=`<div class="card"><b>Submit application</b><div class="ck">${j.open?'✓':'✗'} Job is still open</div><div class="ck">✓ No application exists for this candidate and job</div><label class="o"><input type="checkbox" id="cs"> The candidate has agreed to be submitted for this job</label><div class="acts"><button class="b p" onclick="submitApp('${l.id}')">Submit application</button><button class="b" onclick="pan(null)">Cancel</button></div></div>`;
+else{let a='';
+if(l.st=='Allotted')a=`<button class="b p" onclick="attempt('${l.id}')">Log contact attempt</button>`;
+if(l.st=='Contacted')a=`<button class="b p" onclick="interested('${l.id}')">Candidate is interested</button><button class="b" onclick="noReply('${l.id}')">No reply</button><button class="b" onclick="pan('snooze')" ${l.su?'disabled title="Already snoozed once"':''}>Talk later</button>`;
+if(l.st=='Interested')a=`<button class="b p" onclick="pan('submit')">Submit application</button><button class="b" onclick="pan('snooze')" ${l.su?'disabled':''}>Talk later</button>`;
+if(OPEN.includes(l.st))a+=`<button class="b" onclick="pan('close')">Close with reason</button>`;
+if(a)h+=`<div class="acts">${a}</div>`;
+if(OPEN.includes(l.st))h+=`<div style="margin-top:12px"><button class="lk" onclick="S.panel='close';S.err='';R()">Contact details look wrong? Flag them</button></div>`}
+return h}
+function jobs(){return S.jobs.map(j=>{const n=mine().filter(l=>l.j==j.id&&OPEN.includes(l.st)).length;return`<div class="card tg"><div><b>${j.t}</b><div class="mu">${j.co}, ${j.loc}</div><div class="mu">${j.open?`${n} open lead${n==1?'':'s'} with you`:'Job closed'}</div></div><button class="b ${j.on?'':'p'}" onclick="optJob('${j.id}')" ${j.open?'':'disabled'}>${j.on?'Stop working on this':'Work on this job'}</button></div>`}).join('')+'<div class="mu">Opting in lets the system send you matched leads for that job. Opting out releases your open leads.</div>'}
+function RT(){const open=mine().filter(l=>OPEN.includes(l.st)).length;
+let m=S.tab=='jobs'?jobs():S.sel?det():list();
+document.getElementById('app').innerHTML=`<header><div><h1>TalentXO Leads</h1><div class="mu">Talent Partner: Asha Menon</div></div><span class="cap">Open leads ${open} of 10</span></header><nav><button class="${S.tab=='leads'?'on':''}" onclick="go('leads')">My leads</button><button class="${S.tab=='jobs'?'on':''}" onclick="go('jobs')">Jobs I’m working on</button></nav>${S.msg?`<div class="msg">${S.msg}</div>`:''}${m}
+<div class="demo"><b>Demo controls</b><div class="mu">Simulate real events to see how the system behaves.</div><div class="acts"><button class="b" onclick="skip()">Skip 24 hours</button><button class="b" onclick="closeJob()">Brightpath closes its job</button><button class="b" onclick="elsewhere()">Arjun applies elsewhere</button><button class="b" onclick="reset()">Reset demo</button></div></div>`}
+const FL={all:()=>1,matched:l=>l.st=='Matched',active:l=>OPEN.includes(l.st),snoozed:l=>l.st=='Snoozed',submitted:l=>l.st=='Submitted',hired:l=>l.st=='Hired',ended:l=>l.st=='Released'||l.st=='Closed'};
+const FN={all:'All leads',matched:'Waiting for a partner',active:'Being worked',snoozed:'Snoozed',submitted:'Submitted',hired:'Hired',ended:'Released or closed'};
+const la=l=>l.last||(l.a&&l.a.length?l.a[l.a.length-1]:'Allotted 18 Dec');
+function fil(k){S.f=k;R()}
+function reassign(id){const l=g(id),p=document.getElementById('pt'+id).value;if(l.st=='Released'&&l.tp==p){say('','A released lead can’t go back to the partner who released it. Pick another partner.');return}const w=l.st=='Released';l.tp=p;l.st='Allotted';l.h=48;l.reason=null;if(w)l.rel=(l.rel||0)+1;say(`Assigned to ${p}. They have 48 hours to make contact.`)}
+function fixed(id){const l=g(id);l.st='Matched';l.tp=null;l.reason=null;say('Details corrected. The lead is back in the pool for matching.')}
+function attc(l){const j=jb(l.j);let why,act='';
+if(l.reason=='Wrong details'){why='Partner flagged wrong details';act=`<button class="b p" onclick="fixed('${l.id}')">Mark details fixed</button>`}
+else if(l.st=='Matched'){why='No partner free for 3 days';act=asg(l)}
+else if(l.st=='Released'){why=`${l.reason}${l.rel>=2?'. Already released twice, so it needs ops':''}`;act=asg(l)}
+else{why=`Timer almost out (${tm(l)}). Reminder sent to ${l.tp}`}
+return`<div class="card"><div class="tg"><div><b>${l.n}</b> <span class="mu">for ${j.t}, ${j.co}</span><div class="mu">${why}</div></div><span class="st s-${l.st}">${l.st}</span></div>${act?`<div class="acts">${act}</div>`:''}</div>`}
+function asg(l){return`<select id="pt${l.id}">${PT.map(p=>`<option>${p}</option>`).join('')}</select><button class="b p" onclick="reassign('${l.id}')">Assign lead</button>`}
+function ROps(){const L=S.leads,c=k=>L.filter(FL[k]).length,ap=c('submitted')+c('hired'),el=L.length-c('matched');
+const att=L.filter(l=>l.reason=='Wrong details'||l.st=='Matched'||l.st=='Released'||urg(l));
+const tile=k=>`<div class="card tile ${S.f==k?'sel':''}" onclick="fil('${k}')"><div class="big">${c(k)}</div><div class="mu">${FN[k]}</div></div>`;
+const rows=L.filter(FL[S.f||'all']);
+document.getElementById('app').innerHTML=`<header><div><h1>TalentXO Leads: Ops</h1><div class="mu">How leads are used and what happens to them</div></div></header>${S.msg?`<div class="msg">${S.msg}</div>`:''}${S.err?`<div class="er">${S.err}</div>`:''}
+<div class="tiles">${Object.keys(FN).map(tile).join('')}</div>
+<div class="card">Lead to application: <b>${ap} of ${el}</b> (${el?Math.round(ap/el*100):0}%). Application to hired: <b>${c('hired')} of ${ap}</b>.</div>
+<h2>Needs ops attention (${att.length})</h2>${att.length?att.map(attc).join(''):'<div class="mu">Nothing needs attention.</div>'}
+<h2>${FN[S.f||'all']} (${rows.length})</h2><div class="card sc2"><table><tr><th>Candidate</th><th>Job</th><th>Partner</th><th>Status</th><th>Last activity</th></tr>${rows.map(l=>`<tr><td>${l.n}</td><td>${jb(l.j).t}</td><td>${l.tp||'None yet'}</td><td>${l.st}</td><td>${la(l)}</td></tr>`).join('')}</table></div>
+<div class="demo"><b>Demo controls</b><div class="mu">Simulate real events and watch the numbers change.</div><div class="acts"><button class="b" onclick="skip()">Skip 24 hours</button><button class="b" onclick="closeJob()">Brightpath closes its job</button><button class="b" onclick="elsewhere()">Arjun applies elsewhere</button><button class="b" onclick="reset()">Reset demo</button></div></div>`}
+function R(){S.view=='ops'?ROps():RT();document.getElementById('app').insertAdjacentHTML('afterbegin',`<div class="acts" style="margin:0 0 12px"><button class="b ${S.view!='ops'?'p':''}" onclick="S.view='tp';S.sel=null;R()">Talent Partner view</button><button class="b ${S.view=='ops'?'p':''}" onclick="S.view='ops';R()">Ops view</button></div>`)}
+R();
+</script></body></html>
